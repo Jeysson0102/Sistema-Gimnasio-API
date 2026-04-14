@@ -1,0 +1,6 @@
+@GymApi_HostAddress = http://localhost:5071
+
+GET {{GymApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
