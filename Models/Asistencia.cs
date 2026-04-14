@@ -19,5 +19,5 @@ public partial class Asistencia
 
     public virtual User? RegistradaPorUser { get; set; }
 
-    public virtual Socio Socio { get; set; } = null!;
+    public virtual Socio? Socio { get; set; }
 }
