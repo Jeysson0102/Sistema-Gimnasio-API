@@ -35,7 +35,7 @@ namespace GymApi.Middlewares
             var result = JsonSerializer.Serialize(new 
             { 
                 error = "Ha ocurrido un error interno en el servidor del gimnasio.", 
-                detalle = exception.Message // En producción, esto no se muestra, pero para tu trabajo es útil
+                detalle = exception.Message
             });
 
             return context.Response.WriteAsync(result);

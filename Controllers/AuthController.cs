@@ -28,8 +28,7 @@ namespace GymApi.Controllers
             // 1. Buscar al usuario por nombre (UserName)
             var user = await _context.Users.FirstOrDefaultAsync(u => u.UserName == login.UserName);
 
-            // 2. Verificar si existe y si la contraseña coincide (AQUÍ SIMULAMOS EL HASH POR AHORA)
-            // NOTA: En tu base de datos pusimos "**HASH**" como contraseña temporal. 
+            // 2. Verificar si existe y si la contraseña coincide
             if (user == null || user.PasswordHash != login.Password)
             {
                 return Unauthorized("Usuario o contraseña incorrectos.");
