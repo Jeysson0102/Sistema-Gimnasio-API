@@ -21,5 +21,5 @@ public partial class Entrenadore
 
     public virtual ICollection<SocioEntrenador> SocioEntrenadors { get; set; } = new List<SocioEntrenador>();
 
-    public virtual User User { get; set; } = null!;
+    public virtual User? User { get; set; }
 }

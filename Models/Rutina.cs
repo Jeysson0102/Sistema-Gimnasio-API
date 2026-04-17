@@ -27,5 +27,5 @@ public partial class Rutina
 
     public virtual ICollection<RutinaEjercicio> RutinaEjercicios { get; set; } = new List<RutinaEjercicio>();
 
-    public virtual Socio Socio { get; set; } = null!;
+    public virtual Socio? Socio { get; set; } = null!;
 }

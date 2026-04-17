@@ -33,5 +33,27 @@ namespace GymApi.Controllers
             await _context.SaveChangesAsync();
             return Ok(new { mensaje = "Entrenador registrado con éxito.", data = entrenador });
         }
+
+        // POST: api/entrenadores/asignar-socio
+        [HttpPost("asignar-socio")]
+        public async Task<IActionResult> AsignarSocio([FromBody] SocioEntrenador asignacion)
+        {
+            // Verificamos que el socio exista
+            var socioExiste = await _context.Socios.AnyAsync(s => s.SocioId == asignacion.SocioId);
+            if (!socioExiste) return BadRequest($"No existe un socio con el ID {asignacion.SocioId}");
+
+            // Verificamos que el entrenador exista
+            var entrenadorExiste = await _context.Entrenadores.AnyAsync(e => e.EntrenadorId == asignacion.EntrenadorId);
+            if (!entrenadorExiste) return BadRequest($"No existe un entrenador con el ID {asignacion.EntrenadorId}");
+
+            // Si ambos existen, creamos el vínculo
+            asignacion.FechaAsignacion = DateOnly.FromDateTime(DateTime.Now);
+            asignacion.Activo = true;
+            
+            _context.SocioEntrenadors.Add(asignacion);
+            await _context.SaveChangesAsync();
+            
+            return Ok(new { mensaje = "Socio asignado al entrenador correctamente." });
+        }
     }
 }

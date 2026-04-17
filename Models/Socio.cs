@@ -33,5 +33,5 @@ public partial class Socio
 
     public virtual ICollection<SocioMembresium> SocioMembresia { get; set; } = new List<SocioMembresium>();
 
-    public virtual User User { get; set; } = null!;
+    public virtual User? User { get; set; } = null!;
 }

@@ -13,7 +13,7 @@ public partial class SocioEntrenador
 
     public bool Activo { get; set; }
 
-    public virtual Entrenadore Entrenador { get; set; } = null!;
+    public virtual Entrenadore? Entrenador { get; set; } = null!;
 
-    public virtual Socio Socio { get; set; } = null!;
+    public virtual Socio? Socio { get; set; } = null!;
 }

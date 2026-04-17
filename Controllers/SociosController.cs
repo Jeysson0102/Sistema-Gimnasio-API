@@ -32,6 +32,27 @@ namespace GymApi.Controllers
             return Ok(new { mensaje = "Socio creado", data = socio });
         }
 
+        // PUT: api/socios/{id}
+        [HttpPut("{id}")]
+        public async Task<IActionResult> PutSocio(int id, Socio socio)
+        {
+            if (id != socio.SocioId) return BadRequest("El ID de la URL debe coincidir con el ID del cuerpo JSON.");
+
+            _context.Entry(socio).State = EntityState.Modified;
+
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!_context.Socios.Any(e => e.SocioId == id)) return NotFound("Socio no encontrado.");
+                else throw;
+            }
+
+            return NoContent();
+        }
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteSocio(int id)
         {
